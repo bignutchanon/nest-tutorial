@@ -50,7 +50,7 @@ export class AuthService {
       where: { email: input.email },
     });
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException('Invalid credentials user not found');
     }
     const isValid = user.passwordHash === this.hashPassword(input.password);
     if (!isValid) {
